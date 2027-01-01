@@ -17,6 +17,8 @@ Read `docs/adr/` and the Findings in `HANDOFF.md` first.
 - The panel stays in a closed shadow root; never put e-mails where the page can read them.
 - `src/known-sites.ts` holds popular sites (names and domains); add a site there when a connection is missed.
 - The codes are in `claim-codes.txt` (not in git; never commit or print them), their hashes in zuckduck-api `src/which-google-account`.
+- Landing page: `npm run site:dev` (http://localhost:3718). Deploy after commit and push:
+  `caprover deploy -a which-google-account -b main -n captain-01` (`Dockerfile`, `captain-definition`, `deploy/nginx.conf`).
 - `site/` is the landing page. Its claims, the README and the privacy policy must stay true: change them together with the code.
 - Store only the claim and the last picks, never anything from Google's list, and ask for no new permission without the owner's yes.
 - Never show "No connection found" for something that could not be read.

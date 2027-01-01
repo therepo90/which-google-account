@@ -99,8 +99,8 @@ sites the owner names.
 
 Checked in a separate Chromium with mock Google pages, the local API and a test database: project numbers, last picks, the icon's panel, claiming.
 
-1. Deploy zuckduck-api (its changes are in its working tree, not committed), then claim one code for real. Needs the owner's yes.
-2. Push to GitHub and make the repository public; the README, the landing page and the store texts link to it. Host the landing page.
+1. Done 2027-01-01: zuckduck-api is deployed with the claims, and this repository is public. No real code has been claimed in production yet.
+2. The landing page is the CapRover app `which-google-account` on `captain-01` (made by the owner), port 80.
 3. Not tested in the owner's Chrome: the version with project numbers, last picks and the icon; closing the browser's window hides the
    panel; a narrow window; a site that asks from an embedded frame.
 4. Later: a short video with an avatar who gets angry at picking the wrong account; the Chrome Web Store ("Google" in the name can be

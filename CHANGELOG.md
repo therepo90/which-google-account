@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 2027-01-01 – feat: deploy the landing page with CapRover
+
+### Added
+
+- The landing page can be deployed to CapRover.
+
 ## 2027-01-01 – feat: WhichGoogleAccount – exact matching, last picks, claims, landing page
 
 ### Added
