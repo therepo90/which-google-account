@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to SSO Memory</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <p class="name">SSO Memory</p>
+          <h1>Which Google account was it?</h1>
+          <p class="lead">
+            You signed up for this site once. With one of your accounts. SSO Memory shows which one, right where you choose.
+          </p>
+          <label class="switch">
+            <input type="checkbox" id="memory" role="switch" />
+            <span class="track" aria-hidden="true"></span>
+            <span>Turn on SSO Memory in the example</span>
+          </label>
+        </div>
+
+        <div class="chooser" aria-label="Example of a Google account chooser">
+          <p class="chooser-title">Choose an account</p>
+          <p class="chooser-app">to continue to <b>Recipe Box</b></p>
+          <ul id="accounts"></ul>
+          <p id="outcome" role="status">Go on, pick the one you used last year.</p>
+        </div>
+      </section>
+
+      <section class="facts">
+        <div>
+          <h2>Where you will see it</h2>
+          <p>Under each e-mail in Google's account chooser, and in a small panel beside Chrome's own “Sign in to…” window.</p>
+        </div>
+        <div>
+          <h2>Where it comes from</h2>
+          <p>Google's own list of your connected apps, read when a sign-in opens, for the accounts signed in to this Chrome profile.</p>
+        </div>
+        <div>
+          <h2>What it keeps</h2>
+          <p>Nothing about your accounts or sites. It runs on every site only to notice a Google sign-in, and talks to nobody but Google.</p>
+        </div>
+      </section>
+
+      <section class="claim" id="claim">
+        <form id="claim-form">
+          <h2>Claim your free copy</h2>
+          <p>The first 200 people get it free. Paste the code from the post.</p>
+          <div class="field">
+            <input id="code" aria-label="Your code" placeholder="SSO-XXXX-XXXX" autocomplete="off" spellcheck="false" required />
+            <button type="submit">Claim free copy</button>
+          </div>
+          <p id="claim-error" role="alert"></p>
+        </form>
+        <div id="claimed" hidden>
+          <h2>It's yours</h2>
+          <p>Your free copy is claimed. Open any site, choose “Sign in with Google”, and look under your e-mails.</p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

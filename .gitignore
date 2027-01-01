@@ -1,0 +1,4 @@
+node_modules/
+claim-codes.txt
+dist/
+.wxt/
