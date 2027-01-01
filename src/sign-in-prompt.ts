@@ -26,9 +26,13 @@ interface IdentityRequest {
 /** Tells when a site asks the browser for its "Sign in with Google" window (FedCM, used by Google One Tap). */
 export class SignInPrompt {
   static isGoogle(options: unknown): boolean {
-    const { mediation, identity } = (options ?? {}) as IdentityRequest;
-    if (mediation === SILENT_MEDIATION || !Array.isArray(identity?.providers)) return false;
-    return identity.providers.some(({ configURL }) => URL.parse(String(configURL))?.hostname === GOOGLE_HOST);
+    try {
+      const { mediation, identity } = (options ?? {}) as IdentityRequest;
+      if (mediation === SILENT_MEDIATION || !Array.isArray(identity?.providers)) return false;
+      return identity.providers.some(({ configURL }) => URL.parse(String(configURL))?.hostname === GOOGLE_HOST);
+    } catch {
+      return false; // odd options must fail in the browser, as without the extension, never here
+    }
   }
 
   static projectNumber(options: unknown): string | null {

@@ -5,12 +5,15 @@ import type { BuildInfo } from '../build-updater.ts';
 import { MESSAGE_TYPE } from '../connections.models.ts';
 import type { AccountConnection, ExtensionMessage, TogglePanelMessage } from '../connections.models.ts';
 import { LastPicks } from '../last-picks.ts';
+import { RateLimiter } from '../rate-limiter.ts';
 
 /** Put in by wxt.config.ts. */
 declare const BUILD_ID: string;
 
 const RELOAD_DELAY_MS = 100; // lets the answer reach the page first
 const TOP_FRAME_ID = 0;
+const CHOOSER_ORIGIN = 'https://accounts.google.com';
+const CHECKS_PER_MINUTE = 12; // any page can fake a sign-in window, and each check reads several pages of Google
 
 export default defineBackground(() => {
   const checker = new AccountChecker((url, init) => fetch(url, init), {
@@ -20,6 +23,9 @@ export default defineBackground(() => {
     batchSize: 4,
     maxDetails: 8,
   });
+  const checksPerTab = new RateLimiter<number>(CHECKS_PER_MINUTE, 60_000);
+  // The picks hold e-mail addresses: keep them away from the processes of web pages.
+  void chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' });
   const lastPicks = new LastPicks(chrome.storage.local);
   const updater = new BuildUpdater(BUILD_ID, async () => {
     const response = await fetch(chrome.runtime.getURL('build.json'), { cache: 'no-store' });
@@ -48,25 +54,31 @@ export default defineBackground(() => {
   }
 
   chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
-    if (sender.id !== chrome.runtime.id) return false;
+    if (sender.id !== chrome.runtime.id || sender.tab?.id === undefined) return false;
+    // What the browser says about the sender, never what the message says: a broken page could send anything.
+    const tabId = sender.tab.id;
+    const isTopFrame = sender.frameId === TOP_FRAME_ID;
+    const isChooser = isTopFrame && sender.origin === CHOOSER_ORIGIN;
     switch (message.type) {
       case MESSAGE_TYPE.CHECK_ACCOUNTS:
+        if (!isChooser || !checksPerTab.isAllowed(tabId)) return false;
         void answer(() => checker.checkApp(message.appName, message.projectNumber, message.emails), sendResponse);
         return true; // keeps the channel open for the asynchronous answer
-      case MESSAGE_TYPE.CHECK_SITE:
-        void answer(() => checker.checkSite(message.host, message.projectNumber), sendResponse);
+      case MESSAGE_TYPE.CHECK_SITE: {
+        const host = URL.parse(sender.origin ?? '')?.hostname;
+        if (!isTopFrame || !host || !checksPerTab.isAllowed(tabId)) return false;
+        void answer(() => checker.checkSite(host, message.projectNumber), sendResponse);
         return true;
+      }
       case MESSAGE_TYPE.ACCOUNT_PICKED:
-        void lastPicks.remember(message.appName, message.email, Date.now());
+        if (isChooser) void lastPicks.remember(message.appName, message.email, Date.now());
         return false;
       case MESSAGE_TYPE.TOGGLE_PANEL:
         return false; // only sent from here
       case MESSAGE_TYPE.PROMPT_CHANGED:
-        if (sender.tab?.id !== undefined) {
-          chrome.tabs
-            .sendMessage(sender.tab.id, message, { frameId: TOP_FRAME_ID })
-            .catch((error: unknown) => console.warn('[which-google-account] top frame not reached', error));
-        }
+        chrome.tabs
+          .sendMessage(tabId, message, { frameId: TOP_FRAME_ID })
+          .catch((error: unknown) => console.warn('[which-google-account] top frame not reached', error));
         return false;
     }
   });

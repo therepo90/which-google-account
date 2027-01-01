@@ -68,16 +68,17 @@ export class AppMatcher {
     if (sameApp.length > 0) {
       return { status: CONNECTION_STATUS.CONNECTED, ...AppMatcher.summary(sameApp) };
     }
-    // A shared domain such as auth0.com says nothing about the app, so other numbers mean other apps. An app with a
-    // real name can have several projects (web, phone), so there the match by name is kept.
     const areOtherApps =
       projectNumber !== null &&
       candidates.length > 0 &&
-      candidates.every(({ name, details }) => AppMatcher.isDomain(name) && (details?.projectNumbers.length ?? 0) > 0);
-    if (match.status === CONNECTION_STATUS.PROBABLE && areOtherApps) {
+      candidates.every(({ details }) => (details?.projectNumbers.length ?? 0) > 0);
+    // A shared domain such as auth0.com says nothing about the app, so other numbers mean other apps.
+    if (areOtherApps && candidates.every(({ name }) => AppMatcher.isDomain(name))) {
       return { status: CONNECTION_STATUS.NOT_FOUND, matchedNames: [], connectedAt: null };
     }
-    return { ...match, connectedAt: AppMatcher.summary(candidates).connectedAt };
+    // A real name can belong to several projects of one owner (web, phone), but also to an app that only pretends.
+    const status = areOtherApps ? CONNECTION_STATUS.PROBABLE : match.status;
+    return { ...match, status, connectedAt: AppMatcher.summary(candidates).connectedAt };
   }
 
   private static summary(candidates: readonly Candidate[]): { matchedNames: string[]; connectedAt: number | null } {

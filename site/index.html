@@ -5,117 +5,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WhichGoogleAccount – which Google account did I use here?</title>
     <meta name="description" content="A Chrome extension that shows which of your Google accounts is connected to a site, right where you sign in. Your accounts never leave your browser." />
-    <link rel="icon" href="/icon.png" />
-    <link rel="stylesheet" href="../src/ui/brand.css" />
+    <meta property="og:title" content="WhichGoogleAccount – which Google account did I use here?" />
+    <meta property="og:description" content="A Chrome extension that shows which of your Google accounts is connected to a site, right where you sign in. Your accounts never leave your browser." />
+    <meta name="theme-color" content="#0f9d74" />
+    <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="stylesheet" href="./site.css" />
   </head>
   <body>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="#"><img src="/icon.png" alt="" width="32" height="32" /> WhichGoogleAccount</a>
+        <nav>
+          <a href="#safe">Safety</a>
+          <a href="#maker">Who made it</a>
+          <a href="#get">Free copies</a>
+          <a class="btn primary small" href="https://github.com/therepo90/which-google-account">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
     <main>
       <section class="hero">
-        <div class="pitch">
-          <p class="name">WhichGoogleAccount for Chrome</p>
-          <h1>Which Google account was it?</h1>
-          <p class="lead">
-            You signed up for this site once. With one of your accounts. WhichGoogleAccount shows which one, right where you choose.
-          </p>
-          <p class="store"><span>Coming soon to the Chrome Web Store</span> <a href="#safe">Is it safe?</a></p>
-          <label class="switch">
-            <input type="checkbox" id="memory" role="switch" />
-            <span class="track" aria-hidden="true"></span>
-            <span>Turn on WhichGoogleAccount in the example</span>
-          </label>
-        </div>
-
-        <div class="chooser" aria-label="Example of a Google account chooser">
-          <p class="chooser-title">Choose an account</p>
-          <p class="chooser-app">to continue to <b>Recipe Box</b></p>
-          <ul id="accounts"></ul>
-          <p id="outcome" role="status">Go on, pick the one you used last year.</p>
-        </div>
-      </section>
-
-      <section class="steps">
-        <h2>Just be signed in</h2>
-        <ol>
-          <li><b>Be signed in to your Google accounts in Chrome.</b> All the ones you want to see. Accounts that are signed out cannot be checked.</li>
-          <li><b>Go to any site and choose to sign in with Google.</b> There is nothing to set up.</li>
-          <li><b>Look at your accounts.</b> The one connected to the site is marked.</li>
-        </ol>
-      </section>
-
-      <section class="safe" id="safe">
-        <h2>Safe, and you can check it</h2>
-        <p class="intro">An extension that sees your sign-in screen has to earn your trust. Do not take our word for it.</p>
-
-        <div class="proofs">
+        <div class="wrap hero-grid">
           <div>
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-            <h3>Open source</h3>
-            <p>Every line is public. Read it, or build the extension yourself and compare.</p>
-            <p><a href="https://github.com/therepo90/which-google-account">See the code on GitHub</a></p>
+            <p class="eyebrow">Chrome extension</p>
+            <h1>Which Google account <span class="hl">was it?</span></h1>
+            <p class="lead">
+              You signed up for this site once, with one of your Google accounts. WhichGoogleAccount marks <b>the right one</b>,
+              right where you choose. Just be signed in to your accounts in Chrome; there is nothing to set up.
+            </p>
+            <div class="cta">
+              <span class="btn primary soon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M21.170 8H12M3.950 6.060 8.540 14M10.880 21.940 15.460 14"/></svg> Coming soon to the Chrome Web Store</span>
+              <a class="btn" href="#safe">Is it safe? See for yourself →</a>
+            </div>
+            <p class="free"><span class="gift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.500 8a2.500 2.500 0 0 1 0-5C10 3 12 8 12 8s2-5 4.500-5a2.500 2.500 0 0 1 0 5"/></svg> Free for the first 200 people</span></p>
+            <p class="promise">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span><b>Your accounts stay in your browser.</b> Open source, no tracking, no passwords.</span>
+            </p>
           </div>
-          <div>
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-            <h3>Checked by the Chrome Web Store</h3>
-            <p>It comes only from Google's own store, which reviews every version before it is published.</p>
-          </div>
-          <div>
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-            <h3>Few permissions</h3>
-            <p>Google's account pages, a small local storage, and noticing Google sign-ins on the sites you visit. No browsing history, cookies, downloads or tabs permission.</p>
+
+          <div class="demo">
+            <div class="browser card" aria-label="Example: Google's account chooser with and without WhichGoogleAccount">
+              <div class="chrome">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url">https://accounts.google.com/</span>
+                <span class="ext" id="extension"><img src="/icon.png" alt="" width="18" height="18" /></span>
+              </div>
+              <div class="chooser">
+                <p class="chooser-title">Choose an account</p>
+                <p class="chooser-app">to continue to <b>Recipe Box</b></p>
+                <ul id="accounts"></ul>
+              </div>
+            </div>
+            <div class="side">
+              <input type="checkbox" id="memory" hidden />
+              <div class="toggle">
+                <button type="button" id="without" aria-pressed="true">Without</button>
+                <button type="button" id="with" aria-pressed="false">With WhichGoogleAccount</button>
+              </div>
+              <p id="outcome" role="status">Go on, pick the one you used last year.</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="never">
-          <h3>What it never does</h3>
-          <ul>
-            <li>Your e-mails and connected apps never leave your browser.</li>
-            <li>It does not read passwords or sign in for you.</li>
-            <li>It does not change anything in your Google account.</li>
-            <li>It has no analytics, ads or tracking.</li>
-            <li>It does not download code. Everything it runs is in the package.</li>
-            <li>Sites cannot read its panel, so a site does not learn your other e-mails from it.</li>
-          </ul>
-        </div>
-
-        <div class="warning">
-          <h3>Why Chrome says “read and change all your data on all websites”</h3>
-          <p>
-            Any site can open Google's sign-in window, and Chrome has no smaller permission for noticing it. On a site, the
-            extension watches for that one thing and shows its panel. What is read, kept and sent is listed in the
-            <a href="/privacy.html">privacy policy</a>.
-          </p>
+      <section id="safe">
+        <div class="wrap">
+          <p class="eyebrow">Safety</p>
+          <h2 class="section-title">Safe, and you can check it</h2>
+          <div class="cards">
+            <article class="card feature"><span class="icon tone-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Stays in your browser</h3><p>Your e-mails and connected apps are never sent to us or anyone else, and sites cannot read its panel.</p></article>
+            <article class="card feature"><span class="icon tone-violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><h3>Open source</h3><p>Every line is public. Read it, or build the extension yourself. <a href="https://github.com/therepo90/which-google-account">See the code</a></p></article>
+            <article class="card feature"><span class="icon tone-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span><h3>Reviewed by the Chrome Web Store</h3><p>It comes only from Google's own store, which reviews every version before it is published.</p></article>
+            <article class="card feature"><span class="icon tone-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.500" cy="15.500" r="5.500"/><path d="m21 2-9.600 9.600M15.500 7.500l3 3L22 7l-3-3"/></svg></span><h3>Few permissions</h3><p>Google's account pages, a small local storage, and noticing Google sign-ins on sites. No history, cookies, downloads or tabs.</p></article>
+            <article class="card feature"><span class="icon tone-red"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.900 4.900 14.200 14.200"/></svg></span><h3>Only looks</h3><p>It does not read passwords, pick an account for you or change anything in your Google account.</p></article>
+            <article class="card feature"><span class="icon tone-slate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><h3>No hidden code</h3><p>It does not download code. Everything it runs is in the package. No analytics, no ads, no tracking.</p></article>
+          </div>
+          <div class="card why">
+            <h3>Why does Chrome say “read and change all your data on all websites”?</h3>
+            <p>
+              Any site can open Google's sign-in window, and Chrome has no smaller permission for noticing it. On a site, the
+              extension watches for that one thing and shows its panel. What is read, kept and sent is listed in the
+              <a href="/privacy.html">privacy policy</a>.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section class="see">
-        <div>
-          <h2>It answers before you click</h2>
-          <p>
-            Some sites open Google's full page, others a small window in the corner. You get the answer in both: which account
-            is connected, since when, and which one you picked last.
-          </p>
-          <p>No window on the page? Click the extension's icon and ask.</p>
+      <section id="maker" class="alt">
+        <div class="wrap maker-grid">
+          <div>
+            <p class="eyebrow">Who made it</p>
+            <h2 class="section-title">From the maker of CookiesBlock</h2>
+            <p class="lead">
+              RepoGamesStudio also made <b>CookiesBlock</b>, a free cookie-banner blocker used by more than 1,500 people.
+              <a href="https://www.youtube.com/watch?v=Wt8NOtzGdds">Watch the video →</a>
+            </p>
+          </div>
+          <div id="get">
+            <span class="gift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.500 8a2.500 2.500 0 0 1 0-5C10 3 12 8 12 8s2-5 4.500-5a2.500 2.500 0 0 1 0 5"/></svg> Free for the first 200 people</span>
+            <p class="lead">Take a code from our post, install the extension and paste the code on its welcome page. Each code works once.</p>
+          </div>
         </div>
-        <img src="/panel.png" width="960" height="600" alt="The panel of WhichGoogleAccount beside Chrome's sign-in window: one of three accounts is connected to Recipe Box" />
-      </section>
-
-      <section class="claim">
-        <h2>200 free copies</h2>
-        <p>
-          The first 200 people get WhichGoogleAccount free. Take a code from our post, install the extension and paste the code on its
-          welcome page. Each code works once.
-        </p>
       </section>
     </main>
 
-    <footer>
-      <p>
-        Made by <a href="https://therepo90.github.io">RepoGamesStudio</a>, the maker of CookiesBlock, a free cookie-banner blocker
-        used by more than 1,500 people.
-      </p>
-      <p><a href="/privacy.html">Privacy policy</a> · <a href="https://github.com/therepo90/which-google-account">Source code</a></p>
-      <p class="legal">WhichGoogleAccount is not made or endorsed by Google. Google and Chrome are trademarks of Google LLC.</p>
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <span>WhichGoogleAccount · made by <a href="https://therepo90.github.io">RepoGamesStudio</a></span>
+        <span><a href="/privacy.html">Privacy</a> · <a href="https://github.com/therepo90/which-google-account">Source code</a> · © 2027 RepoGamesStudio</span>
+      </div>
+      <div class="wrap legal">Not made or endorsed by Google. Google and Chrome are trademarks of Google LLC.</div>
     </footer>
     <script type="module" src="./main.ts"></script>
   </body>

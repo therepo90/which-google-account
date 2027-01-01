@@ -58,7 +58,6 @@ export interface CheckAccountsRequest {
 /** From a site that opened the browser's sign-in window: which signed-in account is connected to it? */
 export interface CheckSiteRequest {
   readonly type: typeof MESSAGE_TYPE.CHECK_SITE;
-  readonly host: string;
   readonly projectNumber: string | null;
 }
 

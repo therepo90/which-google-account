@@ -9,11 +9,12 @@ async function ask(appName: string, emails: string[]): Promise<readonly AccountC
   const projectNumber = ClientId.projectNumber(new URL(location.href).searchParams.get('client_id'));
   const request: CheckAccountsRequest = { type: MESSAGE_TYPE.CHECK_ACCOUNTS, appName, projectNumber, emails };
   try {
-    return await chrome.runtime.sendMessage<CheckAccountsRequest, readonly AccountConnection[]>(request);
+    const answer = await chrome.runtime.sendMessage<CheckAccountsRequest, AccountConnection[] | undefined>(request);
+    if (answer) return answer;
   } catch (error) {
     console.warn('[which-google-account] check failed', error);
-    return emails.map((email) => ({ email, status: CONNECTION_STATUS.UNKNOWN, matchedNames: [], connectedAt: null, lastPickedAt: null }));
   }
+  return emails.map((email) => ({ email, status: CONNECTION_STATUS.UNKNOWN, matchedNames: [], connectedAt: null, lastPickedAt: null }));
 }
 
 export default defineContentScript({

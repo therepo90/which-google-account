@@ -23,10 +23,11 @@ export default defineContentScript({
     async function show(position: PanelPosition, projectNumber: string | null): Promise<void> {
       if (panel.isVisible) return;
       panel.showNotice(NOTICE.CHECKING, position);
-      const request: CheckSiteRequest = { type: MESSAGE_TYPE.CHECK_SITE, host: location.hostname, projectNumber };
+      const request: CheckSiteRequest = { type: MESSAGE_TYPE.CHECK_SITE, projectNumber };
       let accounts: readonly AccountConnection[] = [];
       try {
-        accounts = await chrome.runtime.sendMessage<CheckSiteRequest, readonly AccountConnection[]>(request);
+        // No answer at all means that the service worker refused the request.
+        accounts = (await chrome.runtime.sendMessage<CheckSiteRequest, AccountConnection[] | undefined>(request)) ?? [];
       } catch (error) {
         console.warn('[which-google-account] check failed', error);
       }

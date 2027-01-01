@@ -14,7 +14,10 @@ Read `docs/adr/` and the Findings in `HANDOFF.md` first.
 - `entrypoints/chooser.content.ts` → message → `entrypoints/background.ts` → `AccountChecker` → `ConnectionsPageParser` + `AppMatcher`.
 - `entrypoints/prompt-hook.content.ts` (page's world, wraps `navigator.credentials.get`) → DOM event → `entrypoints/prompt.content.ts` →
   background → top frame → `SitePanel`. Keep the hook tiny: it runs on every HTTPS site and must never change what the site gets.
-- The panel stays in a closed shadow root; never put e-mails where the page can read them.
+- Package for the Chrome Web Store: `npm run build`, then from `dist/`:
+  `/c/Windows/System32/tar.exe -a -cf ../release/which-google-account-<version>.zip *` (`release/` is not in git).
+- Never trust a page or a message: see ADR 0007 before touching the panel or the service worker.
+- The panel stays in a closed shadow root, its list `inert`; never put e-mails where the page can read them.
 - `src/known-sites.ts` holds popular sites (names and domains); add a site there when a connection is missed.
 - The codes are in `claim-codes.txt` (not in git; never commit or print them), their hashes in zuckduck-api `src/which-google-account`.
 - Landing page: `npm run site:dev` (http://localhost:3718). Deploy after commit and push:

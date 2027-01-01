@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 2027-01-01 – fix: security review, short landing page
+
+### Fixed
+
+- A site could guess the e-mail addresses shown in the panel by searching the page's text.
+- An app that only uses the name of a connected one is no longer shown as surely connected.
+- A site can no longer make the extension read Google's pages without a limit.
+
+### Changed
+
+- New, shorter landing page; new colours of the icon and the welcome page.
+
 ## 2027-01-01 – feat: deploy the landing page with CapRover
 
 ### Added

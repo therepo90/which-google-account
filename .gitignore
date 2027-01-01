@@ -2,4 +2,5 @@ node_modules/
 claim-codes.txt
 dist/
 dist-site/
+release/
 .wxt/

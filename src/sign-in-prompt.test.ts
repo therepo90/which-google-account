@@ -7,8 +7,8 @@ const GOOGLE = { identity: { providers: [{ configURL: 'https://accounts.google.c
 describe('SignInPrompt', () => {
   it('recognises only a visible request to Google', () => {
     const other = { identity: { providers: [{ configURL: 'https://accounts.google.com.evil.test/x.json' }] } };
-    const cases = [GOOGLE, { ...GOOGLE, mediation: 'silent' }, other, { password: true }, undefined, { identity: {} }];
-    assert.deepEqual(cases.map((options) => SignInPrompt.isGoogle(options)), [true, false, false, false, false, false]);
+    const cases = [GOOGLE, { ...GOOGLE, mediation: 'silent' }, other, { password: true }, undefined, { identity: {} }, { identity: { providers: [null] } }];
+    assert.deepEqual(cases.map((options) => SignInPrompt.isGoogle(options)), [true, false, false, false, false, false, false]);
   });
 
   it('reports open and closed, and passes the failure on to the site', async () => {

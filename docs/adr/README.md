@@ -8,3 +8,4 @@
 | [0004](0004-known-sites-and-claim-codes.md) | Known sites list, welcome page and claim codes | Amended by 0006 |
 | [0005](0005-project-numbers-last-picks-and-icon.md) | Match by project number, remember the last pick, check on a click | Accepted |
 | [0006](0006-claims-on-the-server-open-source.md) | Claims on the server, open source under MIT, name WhichGoogleAccount | Accepted |
+| [0007](0007-do-not-trust-pages.md) | Do not trust pages: results of the security review | Accepted |

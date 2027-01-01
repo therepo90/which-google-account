@@ -59,11 +59,14 @@ describe('AppMatcher', () => {
     assert.equal(AppMatcher.confirm(shared, candidates, '22').status, NOT_FOUND);
   });
 
-  it('confirm keeps the match when a page could not be read, the number is not known or the name is a real one', () => {
+  it('confirm keeps the match when a page could not be read or the number is not known', () => {
     const unread = [{ name: 'auth0.com', details: null }];
     assert.equal(AppMatcher.confirm(shared, unread, '22').status, PROBABLE);
     assert.equal(AppMatcher.confirm(shared, [{ name: 'auth0.com', details: details('11') }], null).status, PROBABLE);
+  });
+
+  it('confirm is not sure about an app with the same name and another number, which may only pretend', () => {
     const canva = { status: CONNECTED, matchedNames: ['Canva'] };
-    assert.equal(AppMatcher.confirm(canva, [{ name: 'Canva', details: details('11') }], '22').status, CONNECTED);
+    assert.equal(AppMatcher.confirm(canva, [{ name: 'Canva', details: details('11') }], '22').status, PROBABLE);
   });
 });
