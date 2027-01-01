@@ -13,7 +13,7 @@ export class BuildUpdater {
     try {
       return (await this.readBuildOnDisk()).buildId !== this.runningBuildId;
     } catch (error) {
-      console.warn('[sso-memory] build on disk not readable', error); // e.g. in the middle of a build
+      console.warn('[which-google-account] build on disk not readable', error); // e.g. in the middle of a build
       return false;
     }
   }

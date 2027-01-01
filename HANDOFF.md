@@ -1,7 +1,7 @@
-# HANDOFF: sso-memory
+# HANDOFF: WhichGoogleAccount
 
-Written 2027-01-01. State: **version one is written; unit tests pass and it works in the owner's Chrome on Canva**. Not a git repository.
-`sso-memory` is a working name.
+Written 2027-01-01. State: **version one is written; unit tests pass and it works in the owner's Chrome on Canva**. 
+`sso-memory` was the working name; the folder keeps it.
 
 ## The problem
 
@@ -61,7 +61,7 @@ The fetches ran inside a `myaccount.google.com` page, **not** from an extension'
    use it as a key. The details page (two levels down) gives the date of access and a name, which for the one entry checked was just
    the same domain. No `client_id` was seen.
    Each app's own page (`linkedapps/overview/<id>`, same kind of data) has the date access was given, never the last use. Its details page
-   also holds a Google project number, probably the start of the app's `client_id`: a possible exact match with the chooser's URL.
+   also holds a Google project number, the start of the app's `client_id` (confirmed on investing.com).
 4. **Name match:** confirmed for one app (Canva, connected between the two tests): the same name on the chooser and in the list, and the
    new connection was listed within minutes. Names can also repeat: one account has five entries named after the same login
    provider's domain. Such a match can only be "probable".
@@ -94,10 +94,14 @@ Rejected: a standalone exe that reads Chrome's cookies (encrypted, fragile, beha
 Seen in the owner's Chrome: the chooser badges on Canva and, in Google's real popup window, on investing.com; the panel on Canva and Quora.
 investing.com/portfolio/ asks for the browser's window three times on `window.onload`; Chrome refuses the extra calls at once, which used to hide
 the panel (fixed by counting the waiting calls). Its home page's broken layout is the same without the extension. TikTok was not
-testable (the owner is signed in there); Instagram has no Google sign-in. The welcome page was checked in a separate Chromium. Test only the
+tested; Instagram has no Google sign-in. The welcome page was checked in a separate Chromium. Test only the
 sites the owner names.
 
-1. Not tested: closing the browser's window hides the panel, a narrow window, a site that asks from an embedded frame, `npm run dev`.
-2. Later, the owner's plan: a short video with an avatar who clicks through accounts and gets angry that it is the wrong one again (the
-   welcome page's example plays the same scene); open source; a price of $0.99. Payments are on hold (owner, 2027-01-01). One use per code
-   would need a server.
+Checked in a separate Chromium with mock Google pages, the local API and a test database: project numbers, last picks, the icon's panel, claiming.
+
+1. Deploy zuckduck-api (its changes are in its working tree, not committed), then claim one code for real. Needs the owner's yes.
+2. Push to GitHub and make the repository public; the README, the landing page and the store texts link to it. Host the landing page.
+3. Not tested in the owner's Chrome: the version with project numbers, last picks and the icon; closing the browser's window hides the
+   panel; a narrow window; a site that asks from an embedded frame.
+4. Later: a short video with an avatar who gets angry at picking the wrong account; the Chrome Web Store ("Google" in the name can be
+   a trademark problem there); a price. Payments are on hold (owner, 2027-01-01).

@@ -4,7 +4,7 @@ import type { AccountConnection } from './connections.models.ts';
 
 const APP_SELECTOR = '[data-app-name]';
 const ACCOUNT_SELECTOR = '[data-identifier]';
-const BADGE_ATTRIBUTE = 'data-sso-memory';
+const BADGE_ATTRIBUTE = 'data-which-google-account';
 
 /** Reads Google's account chooser and adds a badge to each account. Never clicks or changes anything else. */
 export class ChooserPage {
@@ -17,6 +17,12 @@ export class ChooserPage {
   public readEmails(): string[] {
     const emails = this.accountRows().map((row) => row.getAttribute('data-identifier') ?? '');
     return [...new Set(emails.filter((email) => email.includes('@')))];
+  }
+
+  /** The account the user clicked, or null for any other place. */
+  public emailAt(target: EventTarget | null): string | null {
+    const row = target instanceof this.document.defaultView!.Element ? target.closest(ACCOUNT_SELECTOR) : null;
+    return row?.getAttribute('data-identifier') ?? null;
   }
 
   public showNotice(text: string): void {
@@ -39,7 +45,7 @@ export class ChooserPage {
     if (!badge) {
       badge = this.document.createElement('div');
       badge.setAttribute(BADGE_ATTRIBUTE, '');
-      badge.style.cssText = 'font-size:12px;font-weight:500;line-height:16px;padding-top:2px';
+      badge.style.cssText = 'font-size:12px;font-weight:500;line-height:16px;padding-top:2px;white-space:pre-line';
       const emailLine = row.querySelector('[data-email]');
       if (emailLine) emailLine.after(badge);
       else row.append(badge);

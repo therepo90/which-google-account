@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 2027-01-01 – feat: WhichGoogleAccount – exact matching, last picks, claims, landing page
+
+### Added
+
+- Apps are recognised by their Google project number, so several apps of one login provider are told apart.
+- "Last picked" date of each account, kept only in this browser, with a "Forget my picks" button.
+- A click on the extension's icon shows which account is connected to the current site.
+- An icon, a landing page with a privacy policy, a README, a security policy and the MIT licence.
+
+### Changed
+
+- The extension is called WhichGoogleAccount.
+- Codes are claimed on the server: each code, installation and network once.
+
 ## 2027-01-01 – feat: show which Google account is connected to a site
 
 ### Added

@@ -24,7 +24,7 @@ export function connectionsHtml(
 }
 
 /** The page of one connected app, same source and date. */
-export function appDetailsHtml(connectedAtSeconds: number): string {
-  const data = [null, null, [[['ID', ['Canva']], [connectedAtSeconds], null]]];
+export function appDetailsHtml(connectedAtSeconds: number, projectNumber = '1'): string {
+  const data = [null, null, [[['ID', ['Canva']], [connectedAtSeconds], null, null, null, null, [[projectNumber, null, 'ID']]]]];
   return `<html><body><script>AF_initDataCallback({key: 'ds:0', hash: '1', data:${JSON.stringify(data)}, sideChannel: {}});</script></body></html>`;
 }

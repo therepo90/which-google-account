@@ -21,17 +21,24 @@ describe('ChooserPage', () => {
     const page = new ChooserPage(document);
     page.showNotice('Checking…');
     page.showResults([
-      { email: 'ann@example.com', status: CONNECTION_STATUS.CONNECTED, matchedNames: ['Canva'], connectedAt: Date.UTC(2026, 9, 2, 12) },
-      { email: 'bob@example.com', status: CONNECTION_STATUS.UNKNOWN, matchedNames: [], connectedAt: null },
+      { email: 'ann@example.com', status: CONNECTION_STATUS.CONNECTED, matchedNames: ['Canva'], connectedAt: Date.UTC(2026, 9, 2, 12), lastPickedAt: Date.UTC(2026, 11, 24, 12) },
+      { email: 'bob@example.com', status: CONNECTION_STATUS.UNKNOWN, matchedNames: [], connectedAt: null, lastPickedAt: null },
     ]);
-    const badges = [...document.querySelectorAll('[data-sso-memory]')].map((badge) => badge.textContent);
-    assert.deepEqual(badges, ['✔ Connected to Canva since 2\u00A0Oct\u00A02026', 'Unknown: could not read this account']);
+    const badges = [...document.querySelectorAll('[data-which-google-account]')].map((badge) => badge.textContent);
+    assert.deepEqual(badges, ['✔ Connected to Canva since 2\u00A0Oct\u00A02026\nLast picked 24\u00A0Dec\u00A02026', 'Unknown: could not read this account']);
   });
 
   it('puts the badge right under the e-mail', () => {
     const { document } = parseHTML(HTML);
     new ChooserPage(document).showNotice('Checking…');
     assert.equal(document.querySelector('[data-email]')?.nextElementSibling?.textContent, 'Checking…');
+  });
+
+  it('tells which account was clicked, also on a part of its row', () => {
+    const { document } = parseHTML(HTML);
+    const page = new ChooserPage(document);
+    assert.equal(page.emailAt(document.querySelector('[data-email]')), 'ann@example.com');
+    assert.equal(page.emailAt(document.querySelector('button')), null);
   });
 
   it('finds no app on other Google pages', () => {

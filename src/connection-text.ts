@@ -18,9 +18,11 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 's
 const NO_BREAK_SPACE = '\u00A0';
 
 export class ConnectionText {
-  static of({ status, matchedNames, connectedAt }: Omit<AccountConnection, 'email'>): string {
-    const since = connectedAt === null ? '' : ` since ${DATE_FORMAT.format(connectedAt).replaceAll(' ', NO_BREAK_SPACE)}`;
-    const names = `${matchedNames.join(', ')}${since}`;
+  /** One line for the connection and, when it is known, one for the last pick. */
+  static of({ status, matchedNames, connectedAt, lastPickedAt }: Omit<AccountConnection, 'email'>): string {
+    const since = connectedAt === null ? '' : ` since ${ConnectionText.date(connectedAt)}`;
+    const picked = lastPickedAt === null ? '' : `\nLast picked ${ConnectionText.date(lastPickedAt)}`;
+    const names = `${matchedNames.join(', ')}${since}${picked}`;
     switch (status) {
       case CONNECTION_STATUS.CONNECTED:
         return `✔ Connected to ${names}`;
@@ -31,5 +33,9 @@ export class ConnectionText {
       case CONNECTION_STATUS.UNKNOWN:
         return 'Unknown: could not read this account';
     }
+  }
+
+  private static date(time: number): string {
+    return DATE_FORMAT.format(time).replaceAll(' ', NO_BREAK_SPACE);
   }
 }

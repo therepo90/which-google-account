@@ -1,10 +1,16 @@
 import { parse } from 'tldts';
 import { CONNECTION_STATUS } from './connections.models.ts';
 import { KNOWN_SITES } from './known-sites.ts';
-import type { AppMatch, ConnectedApp } from './connections.models.ts';
+import type { AppDetails, AppMatch, ConnectedApp } from './connections.models.ts';
 
 /** Everything but letters and digits of any alphabet: "Stock Analysis" has to equal the "stockanalysis" of a domain. */
 const NOT_LETTER_OR_DIGIT = /[^\p{L}\p{N}]/gu;
+
+export interface Candidate {
+  readonly name: string;
+  /** Null when the page of the app could not be read. */
+  readonly details: AppDetails | null;
+}
 
 export class AppMatcher {
   /** For the account chooser, which shows the app's name. */
@@ -48,6 +54,38 @@ export class AppMatcher {
       );
     });
     return AppMatcher.result(byName.length > 0 ? CONNECTION_STATUS.PROBABLE : CONNECTION_STATUS.NOT_FOUND, byName);
+  }
+
+  /** The project number tells apps with the same name apart; without it the match by name stays as it is. */
+  static confirm(
+    match: AppMatch,
+    candidates: readonly Candidate[],
+    projectNumber: string | null,
+  ): AppMatch & { readonly connectedAt: number | null } {
+    const sameApp = candidates.filter(
+      ({ details }) => projectNumber !== null && details?.projectNumbers.includes(projectNumber),
+    );
+    if (sameApp.length > 0) {
+      return { status: CONNECTION_STATUS.CONNECTED, ...AppMatcher.summary(sameApp) };
+    }
+    // A shared domain such as auth0.com says nothing about the app, so other numbers mean other apps. An app with a
+    // real name can have several projects (web, phone), so there the match by name is kept.
+    const areOtherApps =
+      projectNumber !== null &&
+      candidates.length > 0 &&
+      candidates.every(({ name, details }) => AppMatcher.isDomain(name) && (details?.projectNumbers.length ?? 0) > 0);
+    if (match.status === CONNECTION_STATUS.PROBABLE && areOtherApps) {
+      return { status: CONNECTION_STATUS.NOT_FOUND, matchedNames: [], connectedAt: null };
+    }
+    return { ...match, connectedAt: AppMatcher.summary(candidates).connectedAt };
+  }
+
+  private static summary(candidates: readonly Candidate[]): { matchedNames: string[]; connectedAt: number | null } {
+    const dates = candidates.map(({ details }) => details?.connectedAt).filter((date) => date !== undefined);
+    return {
+      matchedNames: [...new Set(candidates.map(({ name }) => name))],
+      connectedAt: dates.length > 0 ? Math.max(...dates) : null,
+    };
   }
 
   private static result(status: AppMatch['status'], apps: readonly ConnectedApp[]): AppMatch {

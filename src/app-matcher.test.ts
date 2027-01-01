@@ -42,4 +42,28 @@ describe('AppMatcher', () => {
       assert.equal(AppMatcher.matchSite(host, [{ name: app, homeHost, detailsUrl: null }]).status, status);
     });
   }
+
+  const details = (projectNumber: string, connectedAt = 1) => ({ connectedAt, projectNumbers: [projectNumber] });
+  const shared = { status: PROBABLE, matchedNames: ['auth0.com'] };
+
+  it('confirm picks the app with the same project number out of apps with one name', () => {
+    const candidates = [
+      { name: 'auth0.com', details: details('11', 5) },
+      { name: 'auth0.com', details: details('22', 3) },
+    ];
+    assert.deepEqual(AppMatcher.confirm(shared, candidates, '22'), { ...shared, status: CONNECTED, connectedAt: 3 });
+  });
+
+  it('confirm rejects a shared domain when all its apps have other numbers', () => {
+    const candidates = [{ name: 'auth0.com', details: details('11') }];
+    assert.equal(AppMatcher.confirm(shared, candidates, '22').status, NOT_FOUND);
+  });
+
+  it('confirm keeps the match when a page could not be read, the number is not known or the name is a real one', () => {
+    const unread = [{ name: 'auth0.com', details: null }];
+    assert.equal(AppMatcher.confirm(shared, unread, '22').status, PROBABLE);
+    assert.equal(AppMatcher.confirm(shared, [{ name: 'auth0.com', details: details('11') }], null).status, PROBABLE);
+    const canva = { status: CONNECTED, matchedNames: ['Canva'] };
+    assert.equal(AppMatcher.confirm(canva, [{ name: 'Canva', details: details('11') }], '22').status, CONNECTED);
+  });
 });

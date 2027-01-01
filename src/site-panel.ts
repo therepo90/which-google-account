@@ -14,6 +14,9 @@ const HEADER_STYLE = 'display:flex;justify-content:space-between;font-weight:600
 const CLOSE_STYLE = 'all:unset;cursor:pointer;padding:0 4px';
 const ROW_STYLE = 'margin-top:8px;overflow-wrap:anywhere';
 
+export const PANEL_POSITION = { BESIDE_BROWSER_WINDOW: 'beside-browser-window', CORNER: 'corner' } as const;
+export type PanelPosition = (typeof PANEL_POSITION)[keyof typeof PANEL_POSITION];
+
 /**
  * A panel next to the browser's sign-in window, which an extension cannot write into.
  * It shows the owner's e-mails on a foreign page, so it lives in a closed shadow root that the page cannot read.
@@ -31,18 +34,18 @@ export class SitePanel {
     return this.host !== null;
   }
 
-  public showNotice(text: string): void {
-    this.open().replaceChildren(this.element('div', text, ROW_STYLE));
+  public showNotice(text: string, position: PanelPosition = PANEL_POSITION.BESIDE_BROWSER_WINDOW): void {
+    this.open(position).replaceChildren(this.element('div', text, ROW_STYLE));
   }
 
   public showResults(results: readonly AccountConnection[]): void {
     const rows = results.map((result) => {
       const row = this.element('div', '', ROW_STYLE);
-      const status = `font-weight:500;color:${STATUS_COLOR[result.status]}`;
+      const status = `font-weight:500;white-space:pre-line;color:${STATUS_COLOR[result.status]}`;
       row.append(this.element('div', result.email), this.element('div', ConnectionText.of(result), status));
       return row;
     });
-    this.open().replaceChildren(...rows);
+    this.open(PANEL_POSITION.BESIDE_BROWSER_WINDOW).replaceChildren(...rows);
   }
 
   public hide(): void {
@@ -51,13 +54,15 @@ export class SitePanel {
     this.content = null;
   }
 
-  private open(): HTMLElement {
+  /** The position counts only when the panel is not visible yet. */
+  private open(wanted: PanelPosition): HTMLElement {
     if (this.content) return this.content;
     const { document, innerWidth } = this.window;
     const fitsBeside = innerWidth >= BROWSER_WINDOW_SPACE_PX + PANEL_WIDTH_PX;
-    const position = fitsBeside
+    const besideBrowserWindow = fitsBeside
       ? `top:12px;right:${BROWSER_WINDOW_SPACE_PX}px`
       : `top:${BELOW_BROWSER_WINDOW_PX}px;right:12px`;
+    const position = wanted === PANEL_POSITION.CORNER ? 'top:12px;right:12px' : besideBrowserWindow;
 
     this.host = this.element('div', '', `${HOST_STYLE};${position}`);
     const panel = this.element('div', '', PANEL_STYLE);

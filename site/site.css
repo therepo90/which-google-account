@@ -1,0 +1,47 @@
+html { scroll-behavior: smooth; }
+a { color: inherit; }
+.store { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 28px; font-weight: 600; }
+.store span { padding: 12px 20px; border-radius: 10px; background: var(--lime); color: var(--green-deep); }
+
+.safe, .see { padding: 88px max(24px, calc((100% - 1120px) / 2)); }
+.safe h2, .see h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+.safe h3 { margin: 0; font-size: 1.15rem; }
+.intro { max-width: 40em; margin-top: 16px; font-size: 1.1rem; color: var(--muted); }
+.steps { padding: 72px max(24px, calc((100% - 1120px) / 2)); background: #eef4f0; }
+.steps h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+.steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 28px 0 0; padding: 0; list-style-position: inside; }
+.steps b { display: inline; }
+.proofs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+.proofs svg { color: var(--green); }
+.proofs h3 { margin-top: 10px; }
+.proofs p { margin-top: 8px; color: var(--muted); }
+.proofs a { color: var(--green); font-weight: 600; }
+.never, .warning { display: grid; grid-template-columns: 26% 1fr; margin-top: 44px; }
+.never ul { padding-left: 1.1em; }
+.never li + li { margin-top: 6px; }
+.warning { padding-top: 32px; border-top: 1px solid var(--line); }
+.warning p { max-width: 42em; }
+
+.see { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; align-items: center; background: #eef4f0; }
+.see p { margin-top: 16px; color: var(--muted); }
+.see img { width: 100%; height: auto; border-radius: 14px; }
+.claim p { max-width: 40em; margin-top: 12px; font-size: 1.1rem; }
+
+footer { padding: 48px max(24px, calc((100% - 1120px) / 2)) 64px; background: var(--green-deep); color: #dcebe2; }
+footer p + p { margin-top: 12px; }
+.legal { font-size: 0.85rem; color: #a9c6b6; }
+
+.document { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+.document h1 { margin: 24px 0 12px; font-size: 2.6rem; }
+.document h2 { margin: 36px 0 8px; font-size: 1.3rem; }
+.document p + p, .document ul + p { margin-top: 12px; }
+.document ul { padding-left: 1.2em; }
+.document li + li { margin-top: 8px; }
+
+@media (max-width: 820px) {
+  .see, .never, .warning { grid-template-columns: 1fr; gap: 16px; }
+  .safe, .see { padding-block: 56px; }
+  .steps { padding-block: 56px; }
+  .steps ol, .proofs { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

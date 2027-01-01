@@ -1,5 +1,5 @@
 {
-  "name": "sso-memory",
+  "name": "which-google-account",
   "version": "0.1.0",
   "private": true,
   "description": "Chrome extension: shows on Google's account chooser which account is already connected to the app",
@@ -14,7 +14,8 @@
     "test:file": "node --import tsx --test",
     "dev": "wxt",
     "postinstall": "wxt prepare",
-    "codes": "tsx scripts/generate-claim-codes.ts"
+    "site:build": "vite build --config site/vite.config.ts",
+    "site:dev": "vite --config site/vite.config.ts --port 3718"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
